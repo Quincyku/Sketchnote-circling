@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sketch Whiteboard - CV Circler</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='white' stroke='black'/%3E%3Cpath d='M14 22 L28 30 L18 50 Z' fill='black'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Tesseract.js (OCR) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <!-- OpenCV.js (Computer Vision) -->
+  <script async src="https://docs.opencv.org/4.10.0/opencv.js"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">Whiteboard CV</div>
+    <form id="prompt-form" class="prompt-form" autocomplete="off">
+      <input id="prompt-input" class="prompt-input" type="text" placeholder="Type what to circle (e.g., circle round shapes or \"energy\" text)" />
+      <button id="analyze-btn" type="submit" class="btn">Go</button>
+    </form>
+    <div class="actions">
+      <input id="file-input" type="file" accept="image/*" hidden>
+      <button id="upload-btn" class="btn" type="button">Upload Image</button>
+      <button id="clear-ink-btn" class="btn" type="button">Clear Drawings</button>
+      <button id="clear-board-btn" class="btn" type="button">Clear Board</button>
+    </div>
+  </header>
+
+  <main id="board" class="board" tabindex="0">
+    <!-- Images are appended here -->
+    <canvas id="ink-layer"></canvas>
+    <canvas id="cursor-layer"></canvas>
+    <div id="drop-hint" class="drop-hint">Drop or paste an image anywhere</div>
+    <div id="status" class="status">Loading CV libraries…</div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+  
+</html>
+
+

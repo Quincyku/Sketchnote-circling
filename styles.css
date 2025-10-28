@@ -1,0 +1,96 @@
+/* Simple, clean whiteboard UI */
+:root {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #6b6b6b;
+  --line: #000000;
+  --accent: #000000;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 3;
+}
+
+.brand { font-weight: 600; }
+
+.prompt-form { flex: 1; display: flex; gap: 8px; }
+.prompt-input {
+  flex: 1;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #d6d6d6;
+  border-radius: 6px;
+  background: #fff;
+}
+.btn {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #d6d6d6;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--fg);
+  cursor: pointer;
+}
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.actions { display: flex; gap: 8px; }
+
+.board {
+  position: relative;
+  height: calc(100vh - 58px);
+  overflow: auto;
+}
+
+#ink-layer, #cursor-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.drop-hint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--muted);
+  font-size: 14px;
+  user-select: none;
+}
+
+.status {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 10px;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.9);
+  color: #333;
+  font-size: 12px;
+}
+
+.board img.board-image {
+  display: block;
+  max-width: calc(100% - 80px);
+  margin: 20px auto;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+
